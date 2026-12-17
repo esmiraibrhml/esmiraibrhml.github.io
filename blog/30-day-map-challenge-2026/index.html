@@ -1,1 +1,56 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Esmira Ibrahimli’s November 2026 map collection for the 30 Day Map Challenge.">
+  <title>30 Day Map Challenge 2026 | Esmira Ibrahimli</title>
+  <link rel="stylesheet" href="challenge.css">
+  <script src="entries.js" defer></script>
+  <script src="challenge.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../">Esmira<br>Ibrahimli</a>
+      <nav aria-label="Portfolio"><a href="../index.html">Blog</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <a class="eyebrow back" href="../index.html">← Back to blog</a>
+      <h1>30 Day Map Challenge</h1>
+      <p>My November 2026 collection of maps made for <a href="https://30daymapchallenge.com/2026/">#30DayMapChallenge</a>.</p>
+    </header>
+    <section class="calendar-panel" aria-labelledby="calendar-title">
+      <div class="calendar-header">
+        <h2 id="calendar-title">November 2026</h2>
+        <p>Choose a day to explore its map.</p>
+      </div>
+      <ol id="calendar" class="calendar"></ol>
+      <noscript>Enable JavaScript to browse the calendar and maps.</noscript>
+    </section>
+    <article id="entry" class="entry" aria-labelledby="entry-title">
+      <p id="entry-date" class="eyebrow"></p>
+      <h2 id="entry-title" tabindex="-1"></h2>
+      <div id="entry-content"></div>
+      <nav class="entry-nav" aria-label="Browse days">
+        <a id="previous-day">← Previous day</a>
+        <a id="next-day">Next day →</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap footer">© Esmira Ibrahimli</footer>
+  <dialog id="viewer" aria-label="Map image viewer">
+    <div class="viewer-toolbar">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-reset" aria-label="Fit image">Fit</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <div id="pan-area" class="pan-area" tabindex="0" aria-label="Scroll or drag to explore the zoomed map">
+      <img id="viewer-image" alt="" draggable="false">
+    </div>
+  </dialog>
+</body>
+</html>
