@@ -25,9 +25,9 @@
     <section class="calendar-panel" aria-labelledby="calendar-title">
       <div class="calendar-header">
         <h2 id="calendar-title">November 2026</h2>
-        <p>Choose a day to explore its map.</p>
+        <p>Choose a day · Green = map ready</p>
       </div>
-      <ol id="calendar" class="calendar"></ol>
+      <ol id="calendar" class="calendar" aria-label="Challenge days"></ol>
       <noscript>Enable JavaScript to browse the calendar and maps.</noscript>
     </section>
     <article id="entry" class="entry" aria-labelledby="entry-title">
@@ -44,8 +44,9 @@
   <dialog id="viewer" aria-label="Map image viewer">
     <div class="viewer-toolbar">
       <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-      <button type="button" id="zoom-reset" aria-label="Fit image">Fit</button>
+      <output id="zoom-level" aria-label="Zoom relative to fit">100%</output>
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-reset">Fit</button>
       <form method="dialog"><button>Close</button></form>
     </div>
     <div id="pan-area" class="pan-area" tabindex="0" aria-label="Scroll or drag to explore the zoomed map">
