@@ -453,6 +453,345 @@
   @media (max-width:560px){
     .proj-grid{grid-template-columns:1fr;}
   }
+/* Project gallery — shared by the standalone preview and the full page. */
+#portfolio {
+  --gallery-ink: #092b3c;
+  --gallery-muted: #52616a;
+  --gallery-rule: #d7d9cf;
+  --gallery-green: #315d50;
+  color: var(--gallery-ink);
+  padding: 82px 0 96px;
+  border-top: 0;
+  scroll-margin-top: 72px;
+}
+#portfolio .portfolio-head {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+#portfolio .portfolio-kicker {
+  font: 500 .78rem/1.5 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 22px;
+  color: var(--gallery-green);
+}
+#portfolio h2 {
+  font: 400 clamp(3.2rem, 5.6vw, 5.2rem)/1.01 var(--serif);
+  letter-spacing: -.055em;
+  margin: 0;
+}
+#portfolio h2 em { font-weight: 400; }
+#portfolio .portfolio-intro {
+  max-width: 360px;
+  margin: 0 0 5px auto;
+  font: 400 1rem/1.75 var(--sans);
+  opacity: 1;
+  color: var(--gallery-muted);
+}
+#portfolio .portfolio-intro strong {
+  display: block;
+  color: var(--gallery-ink);
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+#portfolio .project-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--gallery-rule);
+  padding: 22px 0 30px;
+}
+#portfolio .project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#portfolio .project-filter {
+  font: 400 .875rem/1.4 var(--sans);
+  color: var(--gallery-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 10px 15px;
+  border-radius: 3px;
+  cursor: pointer;
+  min-height: 42px;
+  transition: background .2s, color .2s;
+}
+#portfolio .project-filter:first-child { margin-left: -1px; }
+#portfolio .project-filter[aria-pressed="true"] {
+  color: #fff;
+  background: var(--gallery-ink);
+  border-color: var(--gallery-ink);
+}
+#portfolio .project-filter:hover:not([aria-pressed="true"]) {
+  background: #e7e8df;
+  color: var(--gallery-ink);
+}
+#portfolio .gallery-caption {
+  font: 400 .8125rem/1.5 var(--sans);
+  color: var(--gallery-muted);
+  white-space: nowrap;
+}
+#portfolio .proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 46px 32px;
+}
+#portfolio .proj-card {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--gallery-ink);
+  font: inherit;
+  align-self: start;
+}
+#portfolio .proj-card[hidden] { display: none; }
+#portfolio .proj-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 22px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--cover-bg, #dce5df);
+  isolation: isolate;
+}
+#portfolio .project-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+#portfolio .project-visual image { filter: none; }
+#portfolio .proj-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #092b3c12;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#portfolio .project-place {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  max-width: calc(100% - 36px);
+  padding: 7px 11px;
+  font: 500 .75rem/1.4 var(--sans);
+  letter-spacing: .025em;
+  background: #f9f8f2f5;
+  color: var(--gallery-ink);
+  border: 1px solid #ffffff99;
+  border-radius: 2px;
+}
+#portfolio .project-open {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #f9f8f2f2;
+  border: 1px solid #ffffffaa;
+  border-radius: 50%;
+  transition: background .2s;
+}
+#portfolio .project-open svg { width: 15px; height: 15px; }
+#portfolio .project-frame {
+  position: absolute;
+  width: 88%;
+  left: 6%;
+  top: 50%;
+  transform: translateY(-53%);
+  border: 1px solid #092b3c1f;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 15px 30px -14px #092b3c55;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+#portfolio .project-windowbar {
+  height: 22px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 9px;
+  border-bottom: 1px solid #e6e9e9;
+  background: #fafbf9;
+}
+#portfolio .project-windowbar i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #b7c3c4;
+}
+#portfolio .project-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: initial;
+  filter: none;
+  transform: none;
+}
+#portfolio .project-category {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 9px;
+  font: 500 .75rem/1.4 var(--sans);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  color: var(--gallery-green);
+}
+#portfolio .project-category::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--gallery-green);
+}
+#portfolio .proj-card h3 {
+  margin: 0 0 9px;
+  font: 400 clamp(1.3rem, 2vw, 1.65rem)/1.25 var(--serif);
+  letter-spacing: -.025em;
+  opacity: 1;
+  transition: color .2s;
+}
+#portfolio .proj-card p {
+  max-width: 490px;
+  font: 400 .9375rem/1.65 var(--sans);
+  margin: 0;
+  color: var(--gallery-muted);
+  opacity: 1;
+}
+#portfolio .project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+  color: #445952;
+  font: 400 .75rem/1.4 var(--sans);
+}
+#portfolio .project-tools span {
+  padding: 5px 8px;
+  background: #e8ebe2;
+  border-radius: 2px;
+}
+#portfolio .proj-card:hover .project-visual { transform: scale(1.035); }
+#portfolio .proj-card:hover .project-frame { transform: translateY(-53%) scale(1.025); }
+#portfolio .proj-card:hover h3 { color: #356858; opacity: 1; }
+#portfolio .proj-card:hover .project-open { background: white; }
+#portfolio .proj-card:hover .proj-thumb img { transform: none; }
+#portfolio :is(button,a):focus-visible {
+  outline: 2px solid #315d50;
+  outline-offset: 6px;
+}
+.project-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+#project-detail {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  width: min(940px, calc(100% - 40px));
+  max-height: 88dvh;
+  border: 1px solid #d5dacd;
+  border-radius: 5px;
+  background: #f7f2e9;
+  color: #092b3c;
+  box-shadow: 0 24px 100px #001c3355;
+  font-family: var(--sans);
+}
+#project-detail::backdrop { background: #052633a8; backdrop-filter: blur(4px); }
+#project-detail .detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  gap: 16px;
+  border-bottom: 1px solid #d5dacd;
+}
+#project-detail .detail-label { font-size: .8125rem; color: #52616a; }
+#project-detail .detail-close {
+  padding: 9px 13px;
+  min-height: 42px;
+  border: 1px solid #c5cdc5;
+  border-radius: 3px;
+  background: transparent;
+  font: 500 .875rem var(--sans);
+  color: inherit;
+  cursor: pointer;
+}
+#project-detail .detail-image {
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  object-fit: contain;
+  background: #e8ebe4;
+}
+#project-detail .detail-body { padding: 30px 36px 36px; }
+#project-detail h3 {
+  margin: 0 0 16px;
+  font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--serif);
+  letter-spacing: -.025em;
+}
+#project-detail .detail-desc { font: 400 1rem/1.8 var(--sans); color: #52616a; }
+#project-detail .detail-tools { margin-top: 20px; font-size: .875rem; color: #315d50; }
+#project-detail .detail-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+#project-detail .detail-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 1px solid #092b3c;
+  border-radius: 3px;
+  font-size: .875rem;
+  text-decoration: none;
+  background: #092b3c;
+  color: #fff;
+}
+#project-detail .detail-links a:hover { background: #315d50; }
+#project-detail :is(button,a):focus-visible { outline: 2px solid #315d50; outline-offset: 3px; }
+@media (min-width: 780px) {
+  #portfolio .project-summary { min-height: 50px; }
+}
+@media (max-width: 980px) {
+  #portfolio .gallery-caption { display: none; }
+  #portfolio .proj-grid { gap: 38px 24px; }
+  #portfolio .portfolio-head { gap: 30px; }
+}
+@media (max-width: 700px) {
+  #portfolio { padding: 48px 0 60px; }
+  #portfolio .portfolio-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 28px; }
+  #portfolio .portfolio-intro { margin: 0; max-width: 420px; }
+  #portfolio .portfolio-kicker { margin-bottom: 18px; }
+  #portfolio .project-toolbar { padding: 16px 0 24px; }
+  #portfolio .project-filters { gap: 5px; }
+  #portfolio .project-filter { font-size: .8125rem; padding: 10px 11px; }
+  #portfolio .proj-grid { grid-template-columns: 1fr; gap: 38px; }
+  #portfolio .proj-thumb { margin-bottom: 19px; }
+  #portfolio .proj-card h3 { font-size: 1.5rem; }
+  #project-detail { width: calc(100% - 24px); max-height: 92dvh; }
+  #project-detail .detail-body { padding: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio *, #project-detail * { transition: none !important; scroll-behavior: auto !important; }
+}
+
 </style>
 </head>
 <body>
@@ -622,21 +961,31 @@
 </section>
 
 <!-- PORTFOLIO -->
-<section id="portfolio">
+<section id="portfolio" aria-labelledby="portfolio-heading">
   <div class="wrap">
     <div class="portfolio-head">
       <div>
-        <div class="eyebrow" style="margin-bottom:16px;">03 / PORTFOLIO</div>
-        <h2>Portfolio<br><span class="italic">projects</span></h2>
+        <p class="portfolio-kicker">GIS · Remote sensing · Web mapping</p>
+        <h2 id="portfolio-heading">Selected<br><em>projects.</em></h2>
       </div>
-      <p>Selected projects across different industies.</p>
+      <p class="portfolio-intro"><strong>A closer look at my geospatial work.</strong>Exploring places through spatial analysis, satellite imagery, data workflows and interactive maps.</p>
     </div>
-
-    <div class="proj-grid" id="projGrid">
-      <!-- filled by JS -->
+    <div class="project-toolbar">
+      <div class="project-filters" role="group" aria-label="Filter projects by subject">
+        <button class="project-filter" type="button" data-filter="all" aria-pressed="true" aria-controls="projGrid">All projects</button>
+        <button class="project-filter" type="button" data-filter="analysis" aria-pressed="false" aria-controls="projGrid">Spatial analysis</button>
+        <button class="project-filter" type="button" data-filter="web" aria-pressed="false" aria-controls="projGrid">Web mapping</button>
+        <button class="project-filter" type="button" data-filter="imagery" aria-pressed="false" aria-controls="projGrid">Imagery &amp; LiDAR</button>
+        <button class="project-filter" type="button" data-filter="data" aria-pressed="false" aria-controls="projGrid">Data workflows</button>
+      </div>
+      <span class="gallery-caption">Maps, methods &amp; applications</span>
     </div>
+    <p class="project-status" id="project-status" aria-live="polite" aria-atomic="true"></p>
+    <div class="proj-grid" id="projGrid"></div>
+    <noscript><p>Enable JavaScript to browse the projects and open their details.</p></noscript>
   </div>
 </section>
+
 
 <!-- MAPS -->
 <section id="maps">
@@ -716,16 +1065,19 @@
 </footer>
 
 <!-- PROJECT MODAL -->
-<div class="modal-overlay" id="projModal">
-  <div class="modal-box">
-    <button class="modal-close" id="projModalClose">&times;</button>
-    <div class="modal-img"><img id="projModalImg" src="" alt=""></div>
-    <div class="modal-body">
-      <h3 id="projModalTitle"></h3>
-      <p id="projModalDesc"></p>
-    </div>
+<dialog id="project-detail" aria-labelledby="detail-title">
+  <div class="detail-top">
+    <span class="detail-label" id="detail-category">Project overview</span>
+    <button class="detail-close" id="detail-close" type="button" autofocus>Close</button>
   </div>
-</div>
+  <img class="detail-image" id="detail-image" alt="">
+  <div class="detail-body">
+    <h3 id="detail-title"></h3>
+    <p class="detail-desc" id="detail-desc"></p>
+    <p class="detail-tools" id="detail-tools"></p>
+    <div class="detail-links" id="detail-links"></div>
+  </div>
+</dialog>
 
 <!-- MAP MODAL -->
 <div class="modal-overlay" id="mapModal">
@@ -742,115 +1094,89 @@
   navToggle.addEventListener('click', () => navlinks.classList.toggle('open'));
   navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
 
-  // ---- Portfolio projects data (edit / replace freely) ----
-  const projects = [
-    {
-      name: "Munich Urban Canyon Analysis Dashboard",
-      blurb: "LiDAR-derived indicators, road-network analysis.",
-      desc: "LiDAR-derived indicators and road-network analysis for Munich's urban canyon effects, built out with ArcGIS Experience Builder and delivered as an interactive dashboard and StoryMap.  URL : Dashboard: https://www.arcgis.com/apps/dashboards/786cfdfbc90d44e3887c152a505eb72d  ,StoryMap: https://arcg.is/145L9W2",
-      img: "images/Munich.png"
-    },
-    {
-      name: "ML-Based Object Detection in Satellite Imagery",
-      blurb: "MSc thesis workflow for detecting aircraft and vehicles.",
-      desc: "An MSc thesis workflow for detecting aircraft, cars, and service vehicles in satellite imagery, combining remote sensing preprocessing with an object-detection pipeline.",
-      img: "images/BUD thesis.png"
-    },
-    {
-      name: "Hamilton City Wastewater Management",
-      blurb: "StoryMap for urban wastewater infrastructure insights.",
-      desc: "A StoryMap built for wastewater management analysis, surfacing infrastructure and environmental insights for the city of Hamilton, Canada. URL: https://arcg.is/uKOKK0",
-      img: "images/Hamilton.jpg"
-    },
-    {
-      name: "Hungary EV Stations Website",
-      blurb: "Interactive public-facing map of EV charging stations.",
-      desc: "Built a responsive EV charging station web map using HTML, CSS, JavaScript, and OpenLayers, integrating OpenStreetMap (OSM) data for the basemap and geographic context. Processed and visualized charging-station data with interactive map features and routing services, creating a user-friendly tool for exploring station locations and planning routes. URL: http://terkeptar.elte.hu/~esmira/EVstations/ev_stations_hu.html ",
-      img: "images/ev.jpg"
-    },
-    {
-      name: "Population Analysis with FME",
-      blurb: "Built reliable ETL workflow for statistical and spatial analysis.",
-      desc: "Designed a spatial ETL workflow to extract, transform, validate, and analyze population datasets for Hungary and Italy, combining demographic and geographic information. Used FME to automate data transformation, spatial processing, and quality checks, producing structured datasets for further GIS analysis and visualization.",
-      img: "images/FME.png"
-    },
-    {
-      name: "HD Map Creation & LiDAR-Based Road Mapping",
-      blurb: "HD map data from LiDAR and GPS data focusing on lane features and surrounding objects.",
-      desc: "Processed and classified vehicle sensor data using CloudCompare, QGIS, and Python, including point-cloud cleaning, visualization, object labeling, and quality control. Built and refined HD map features such as lanes, road boundaries, parking areas, static/dynamic objects, and ground-truth data to support autonomous driving and high-definition mapping workflows.",
-      img: "images/LIDAR.png"
-    },
-    {
-      name: "U.S. State Legislative Activity Analysis",
-      blurb: "An interactive ArcGIS web map showing how recorded bill activity varies across U.S. state legislative districts and chambers.",
-      desc: "Processed approximately 36K U.S. state legislative records from 2016–2025, then linked the summarized data to legislative district boundaries in ArcGIS Pro. I published the results in ArcGIS Online as an interactive choropleth map. Readers can explore geographic patterns and click a district to view its chamber, recorded bill count, and district identifier.",
-      img: "images/usa.png"
-    },
-    {
-      name: "Buildability Site Analyzer (QGIS Plugin)",
-      blurb: "Combines slope, roads, water, land use, and buildings to flag buildable land.",
-      desc: "A QGIS plugin that combines a slope raster, road network, waterways, land use / natural areas, and existing buildings to flag buildable land within a selected zone. Configurable thresholds — max slope, road-access buffer, waterway buffer, building buffer, and minimum parcel area — tune the analysis to a project's site-selection criteria.",
-      img: "images/Site.png"
-    },
-    {
-      name: "Avatar: The Last Airbender — Interactive Map",
-      blurb: "Explore the Avatar Nations in an interactive map built with OpenLayers and JavaScript.",
-      desc: " A fun personal project bringing the world of Avatar: The Last Airbender to life through an interactive fantasy map. Explore the Four Nations with custom icons, labels, and image popups. Built with OpenLayers, JavaScript, HTML/CSS, and GeoJSON.  URL: https://avatar-last-airbender-map.esmiraibrahimli.com/ ",
-      img: "images/avatar-map.png",
-    },
-    {
-      name: "The IKEA Map — Places in Sweden",
-      blurb: "Explore Swedish places that share their names with IKEA products.",
-      desc: "A personal WebGIS project connecting IKEA product names with geographic places across Sweden. Search by name, browse categories, and explore locations alongside product photographs and IKEA links. Built with Leaflet, JavaScript, HTML/CSS and GeoJSON, with data prepared in QGIS using OpenStreetMap and GeoNames. URL: https://ikea-map.esmiraibrahimli.com/",
-      img: "images/ikea.png",
-    }
-    
-  ];
+// Real project content from the supplied portfolio; image framing is presentational.
+const galleryProjects = [{"name": "Munich Urban Canyon Analysis Dashboard", "blurb": "LiDAR-derived indicators, road-network analysis.", "desc": "LiDAR-derived indicators and road-network analysis for Munich's urban canyon effects, built out with ArcGIS Experience Builder and delivered as an interactive dashboard and StoryMap.  URL : Dashboard: https://www.arcgis.com/apps/dashboards/786cfdfbc90d44e3887c152a505eb72d  ,StoryMap: https://arcg.is/145L9W2", "img": "images/Munich.png", "title": "Munich Urban Canyon Analysis", "summary": "Exploring urban canyon indicators and road networks through an interactive dashboard.", "groups": ["analysis", "imagery"], "category": "Spatial analysis", "place": "Munich, Germany", "tools": ["ArcGIS", "LiDAR", "Experience Builder"], "crop": [10, 140, 855, 710], "background": "#dae5df", "links": [{"label": "Open dashboard", "url": "https://www.arcgis.com/apps/dashboards/786cfdfbc90d44e3887c152a505eb72d"}, {"label": "Read StoryMap", "url": "https://arcg.is/145L9W2"}], "width": 1916, "height": 882, "presentation": "crop", "detail": "LiDAR-derived indicators and road-network analysis for Munich's urban canyon effects, built out with ArcGIS Experience Builder and delivered as an interactive dashboard and StoryMap."}, {"name": "ML-Based Object Detection in Satellite Imagery", "blurb": "MSc thesis workflow for detecting aircraft and vehicles.", "desc": "An MSc thesis workflow for detecting aircraft, cars, and service vehicles in satellite imagery, combining remote sensing preprocessing with an object-detection pipeline.", "img": "images/BUD thesis.png", "title": "Aircraft & Vehicle Detection", "summary": "A satellite imagery workflow for detecting aircraft, cars and service vehicles at Budapest Airport.", "groups": ["imagery"], "category": "Remote sensing · MSc thesis", "place": "Budapest Airport, Hungary", "tools": ["Python", "YOLOv8", "Satellite imagery"], "crop": [0, 20, 674, 490], "background": "#c8ccc3", "links": [], "width": 674, "height": 510, "presentation": "crop", "detail": "An MSc thesis workflow for detecting aircraft, cars, and service vehicles in satellite imagery, combining remote sensing preprocessing with an object-detection pipeline."}, {"name": "Hamilton City Wastewater Management", "blurb": "StoryMap for urban wastewater infrastructure insights.", "desc": "A StoryMap built for wastewater management analysis, surfacing infrastructure and environmental insights for the city of Hamilton, Canada. URL: https://arcg.is/uKOKK0", "img": "images/Hamilton.jpg", "title": "Hamilton Wastewater Management", "summary": "Communicating urban infrastructure and environmental insights through a geographic story.", "groups": ["analysis", "web"], "category": "Spatial storytelling", "place": "Hamilton, Canada", "tools": ["ArcGIS", "StoryMaps"], "crop": [35, 0, 855, 640], "background": "#dde7db", "links": [{"label": "Read StoryMap", "url": "https://arcg.is/uKOKK0"}], "width": 1070, "height": 683, "presentation": "crop", "detail": "A StoryMap built for wastewater management analysis, surfacing infrastructure and environmental insights for the city of Hamilton, Canada."}, {"name": "Hungary EV Stations Website", "blurb": "Interactive public-facing map of EV charging stations.", "desc": "Built a responsive EV charging station web map using HTML, CSS, JavaScript, and OpenLayers, integrating OpenStreetMap (OSM) data for the basemap and geographic context. Processed and visualized charging-station data with interactive map features and routing services, creating a user-friendly tool for exploring station locations and planning routes. URL: http://terkeptar.elte.hu/~esmira/EVstations/ev_stations_hu.html ", "img": "images/ev.jpg", "title": "Hungary EV Charging Stations", "summary": "An interactive map to find charging stations, compare distances and plan a route.", "groups": ["web"], "category": "Interactive web mapping", "place": "Hungary", "tools": ["OpenLayers", "JavaScript", "MapServer"], "crop": [0, 0, 1000, 667], "background": "#dce7df", "links": [{"label": "Explore the map", "url": "http://terkeptar.elte.hu/~esmira/EVstations/ev_stations_hu.html"}], "width": 1000, "height": 667, "presentation": "crop", "detail": "Built a responsive EV charging station web map using HTML, CSS, JavaScript, and OpenLayers, integrating OpenStreetMap (OSM) data for the basemap and geographic context. Processed and visualized charging-station data with interactive map features and routing services, creating a user-friendly tool for exploring station locations and planning routes."}, {"name": "Population Analysis with FME", "blurb": "Built reliable ETL workflow for statistical and spatial analysis.", "desc": "Designed a spatial ETL workflow to extract, transform, validate, and analyze population datasets for Hungary and Italy, combining demographic and geographic information. Used FME to automate data transformation, spatial processing, and quality checks, producing structured datasets for further GIS analysis and visualization.", "img": "images/FME.png", "title": "Population Analysis with FME", "summary": "Automating demographic data transformation, spatial processing and quality checks.", "groups": ["data", "analysis"], "category": "Spatial data workflows", "place": "Hungary & Italy", "tools": ["FME", "Spatial ETL", "Data validation"], "crop": [0, 0, 1231, 769], "presentation": "frame", "background": "#e1e9e8", "links": [], "width": 1231, "height": 769, "detail": "Designed a spatial ETL workflow to extract, transform, validate, and analyze population datasets for Hungary and Italy, combining demographic and geographic information. Used FME to automate data transformation, spatial processing, and quality checks, producing structured datasets for further GIS analysis and visualization."}, {"name": "HD Map Creation & LiDAR-Based Road Mapping", "blurb": "HD map data from LiDAR and GPS data focusing on lane features and surrounding objects.", "desc": "Processed and classified vehicle sensor data using CloudCompare, QGIS, and Python, including point-cloud cleaning, visualization, object labeling, and quality control. Built and refined HD map features such as lanes, road boundaries, parking areas, static/dynamic objects, and ground-truth data to support autonomous driving and high-definition mapping workflows.", "img": "images/LIDAR.png", "title": "HD Mapping & LiDAR", "summary": "Turning vehicle sensor data into detailed road features and validated mapping datasets.", "groups": ["imagery", "data"], "category": "Point clouds · HD mapping", "place": "Road mapping & autonomous mobility", "tools": ["CloudCompare", "QGIS", "Python"], "crop": [155, 55, 1040, 670], "background": "#063a52", "links": [], "width": 1417, "height": 731, "presentation": "crop", "detail": "Processed and classified vehicle sensor data using CloudCompare, QGIS, and Python, including point-cloud cleaning, visualization, object labeling, and quality control. Built and refined HD map features such as lanes, road boundaries, parking areas, static/dynamic objects, and ground-truth data to support autonomous driving and high-definition mapping workflows."}, {"name": "U.S. State Legislative Activity Analysis", "blurb": "An interactive ArcGIS web map showing how recorded bill activity varies across U.S. state legislative districts and chambers.", "desc": "Processed approximately 36K U.S. state legislative records from 2016–2025, then linked the summarized data to legislative district boundaries in ArcGIS Pro. I published the results in ArcGIS Online as an interactive choropleth map. Readers can explore geographic patterns and click a district to view its chamber, recorded bill count, and district identifier.", "img": "images/usa.png", "title": "U.S. Legislative Activity", "summary": "Mapping recorded bill activity across state legislative districts and chambers.", "groups": ["analysis", "data"], "category": "Spatial data visualization", "place": "United States · 2016–2025", "tools": ["ArcGIS Pro", "ArcGIS Online", "Data preparation"], "crop": [330, 190, 970, 655], "background": "#dbe6ef", "links": [], "width": 1919, "height": 869, "presentation": "crop", "detail": "Processed approximately 36K U.S. state legislative records from 2016–2025, then linked the summarized data to legislative district boundaries in ArcGIS Pro. I published the results in ArcGIS Online as an interactive choropleth map. Readers can explore geographic patterns and click a district to view its chamber, recorded bill count, and district identifier."}, {"name": "Buildability Site Analyzer (QGIS Plugin)", "blurb": "Combines slope, roads, water, land use, and buildings to flag buildable land.", "desc": "A QGIS plugin that combines a slope raster, road network, waterways, land use / natural areas, and existing buildings to flag buildable land within a selected zone. Configurable thresholds — max slope, road-access buffer, waterway buffer, building buffer, and minimum parcel area — tune the analysis to a project's site-selection criteria.", "img": "images/Site.png", "title": "Buildability Site Analyzer", "summary": "Combining terrain, access and land constraints to identify suitable development areas.", "groups": ["analysis", "data"], "category": "GIS tools · Site selection", "place": "QGIS plugin", "tools": ["QGIS", "Raster analysis", "Vector analysis"], "crop": [0, 0, 839, 617], "background": "#dce6d6", "links": [], "width": 839, "height": 617, "presentation": "crop", "detail": "A QGIS plugin that combines a slope raster, road network, waterways, land use / natural areas, and existing buildings to flag buildable land within a selected zone. Configurable thresholds — max slope, road-access buffer, waterway buffer, building buffer, and minimum parcel area — tune the analysis to a project's site-selection criteria."}, {"name": "Avatar: The Last Airbender — Interactive Map", "blurb": "Explore the Avatar Nations in an interactive map built with OpenLayers and JavaScript.", "desc": " A fun personal project bringing the world of Avatar: The Last Airbender to life through an interactive fantasy map. Explore the Four Nations with custom icons, labels, and image popups. Built with OpenLayers, JavaScript, HTML/CSS, and GeoJSON.  URL: https://avatar-last-airbender-map.esmiraibrahimli.com/ ", "img": "images/avatar-map.png", "title": "Avatar: The Last Airbender", "summary": "An interactive fantasy map with custom icons, place labels and image popups.", "groups": ["web"], "category": "Creative web mapping", "place": "The Four Nations", "tools": ["OpenLayers", "JavaScript", "GeoJSON"], "crop": [0, 0, 1523, 840], "presentation": "frame", "background": "#dce4e5", "links": [{"label": "Explore the map", "url": "https://avatar-last-airbender-map.esmiraibrahimli.com/"}], "width": 1523, "height": 840, "detail": "A fun personal project bringing the world of Avatar: The Last Airbender to life through an interactive fantasy map. Explore the Four Nations with custom icons, labels, and image popups. Built with OpenLayers, JavaScript, HTML/CSS, and GeoJSON."}, {"name": "The IKEA Map — Places in Sweden", "blurb": "Explore Swedish places that share their names with IKEA products.", "desc": "A personal WebGIS project connecting IKEA product names with geographic places across Sweden. Search by name, browse categories, and explore locations alongside product photographs and IKEA links. Built with Leaflet, JavaScript, HTML/CSS and GeoJSON, with data prepared in QGIS using OpenStreetMap and GeoNames. URL: https://ikea-map.esmiraibrahimli.com/", "img": "images/ikea.png", "title": "The IKEA Map", "summary": "Connecting IKEA product names with the real Swedish places behind them.", "groups": ["web", "data"], "category": "Interactive web mapping", "place": "Sweden", "tools": ["Leaflet", "JavaScript", "QGIS"], "crop": [0, 0, 1457, 755], "presentation": "frame", "background": "#e4e9db", "links": [{"label": "Explore the map", "url": "https://ikea-map.esmiraibrahimli.com/"}], "width": 1457, "height": 755, "detail": "A personal WebGIS project connecting IKEA product names with geographic places across Sweden. Search by name, browse categories, and explore locations alongside product photographs and IKEA links. Built with Leaflet, JavaScript, HTML/CSS and GeoJSON, with data prepared in QGIS using OpenStreetMap and GeoNames."}];
+const projGrid = document.getElementById('projGrid');
+const projectDialog = document.getElementById('project-detail');
+let lastProjectTrigger;
+let previousBodyOverflow = '';
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+galleryProjects.forEach((p, index) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'proj-card';
+  card.dataset.groups = p.groups.join(' ');
+  card.setAttribute('aria-haspopup', 'dialog');
+  card.setAttribute('aria-label', 'View project: ' + p.name);
+  const image = p.presentation === 'frame'
+    ? `<div class="project-frame"><div class="project-windowbar" aria-hidden="true"><i></i><i></i><i></i></div><img src="${p.img}" alt="" decoding="async" ${index > 1 ? 'loading="lazy"' : ''}></div>`
+    : `<svg class="project-visual" viewBox="${p.crop.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="${p.img}" width="${p.width}" height="${p.height}"/></svg>`;
+  card.innerHTML = `
+    <div class="proj-thumb" style="--cover-bg:${p.background}">
+      ${image}
+      <span class="project-place">${escapeHTML(p.place)}</span>
+      <span class="project-open" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </div>
+    <div class="project-category">${escapeHTML(p.category)}</div>
+    <h3>${escapeHTML(p.title)}</h3>
+    <p class="project-summary">${escapeHTML(p.summary)}</p>
+    <div class="project-tools" aria-label="Tools used">${p.tools.map(tool => '<span>' + escapeHTML(tool) + '</span>').join('')}</div>`;
+  card.addEventListener('click', () => openProject(index, card));
+  projGrid.appendChild(card);
+});
 
-  const projGrid = document.getElementById('projGrid');
-  projects.forEach((p, i) => {
-    const btn = document.createElement(p.url ? 'a' : 'button');
-    btn.className = 'proj-card';
-    if (p.url) {
-      btn.href = p.url;
-      btn.target = '_blank';
-      btn.rel = 'noopener noreferrer';
-      btn.setAttribute('aria-label', p.name + ' (opens in a new tab)');
-    }
-    btn.innerHTML = `
-      <div class="proj-thumb"><img src="${p.img}" alt="${p.name}"></div>
-      <h3>${p.name}</h3>
-      <p>${p.blurb}</p>
-    `;
-    if (p.url) {
-      const thumbnail = btn.querySelector('.proj-thumb');
-      const image = thumbnail.querySelector('img');
-      const placeholder = document.createElement('span');
-      placeholder.className = 'avatar-placeholder';
-      placeholder.textContent = 'Avatar: The Last Airbender';
-      thumbnail.appendChild(placeholder);
-      const showImage = () => { placeholder.hidden = true; image.hidden = false; };
-      const showPlaceholder = () => { placeholder.hidden = false; image.hidden = true; };
-      image.addEventListener('load', showImage);
-      image.addEventListener('error', showPlaceholder);
-      if (image.complete) image.naturalWidth ? showImage() : showPlaceholder();
-    } else {
-      btn.addEventListener('click', () => openProjModal(i));
-    }
-    projGrid.appendChild(btn);
+document.querySelectorAll('#portfolio .project-filter').forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    document.querySelectorAll('#portfolio .project-filter').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    projGrid.querySelectorAll('.proj-card').forEach(card => {
+      card.hidden = filter !== 'all' && !card.dataset.groups.split(' ').includes(filter);
+      if (!card.hidden) visible++;
+    });
+    document.getElementById('project-status').textContent = `${visible} projects shown for ${button.textContent}.`;
   });
+});
 
-  const projModal = document.getElementById('projModal');
-  function openProjModal(i){
-    const p = projects[i];
-    document.getElementById('projModalImg').src = p.img;
-    document.getElementById('projModalImg').alt = p.name;
-    document.getElementById('projModalTitle').textContent = p.name;
-    document.getElementById('projModalDesc').textContent = p.desc;
-    projModal.classList.add('open');
-  }
-  document.getElementById('projModalClose').addEventListener('click', () => projModal.classList.remove('open'));
-  projModal.addEventListener('click', e => { if(e.target === projModal) projModal.classList.remove('open'); });
+function openProject(index, trigger) {
+  const project = galleryProjects[index];
+  lastProjectTrigger = trigger;
+  document.getElementById('detail-title').textContent = project.name;
+  document.getElementById('detail-category').textContent = project.category + ' · ' + project.place;
+  document.getElementById('detail-desc').textContent = project.detail;
+  document.getElementById('detail-tools').textContent = project.tools.join(' · ');
+  const image = document.getElementById('detail-image');
+  image.src = project.img;
+  image.alt = project.name + ' — original project image';
+  const links = document.getElementById('detail-links');
+  links.replaceChildren();
+  project.links.forEach(link => {
+    const anchor = document.createElement('a');
+    anchor.href = link.url;
+    anchor.textContent = link.label;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.setAttribute('aria-label', link.label + ' (opens in a new tab)');
+    links.appendChild(anchor);
+  });
+  previousBodyOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  projectDialog.showModal();
+  projectDialog.scrollTop = 0;
+}
+
+function closeProject() { if (projectDialog.open) projectDialog.close(); }
+document.getElementById('detail-close').addEventListener('click', closeProject);
+projectDialog.addEventListener('click', event => {
+  if (event.target !== projectDialog) return;
+  const rect = projectDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeProject();
+});
+projectDialog.addEventListener('close', () => {
+  document.body.style.overflow = previousBodyOverflow;
+  if (lastProjectTrigger && !lastProjectTrigger.hidden) lastProjectTrigger.focus({preventScroll: true});
+});
+
 
   // ---- Maps catalog (edit / replace freely) ----
   const maps = [
@@ -900,7 +1226,7 @@
   // Escape key closes any open modal
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape'){
-      projModal.classList.remove('open');
+      closeProject();
       mapModal.classList.remove('open');
     }
   });
